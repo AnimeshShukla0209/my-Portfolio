@@ -52,6 +52,9 @@ const EDUCATION = [
   },
 ];
 
+const roles = ["Software Engineer.", "AI Builder.", "ML Developer.", "Problem Solver."];
+
+
 export default function Portfolio() {
   const [active, setActive] = useState("Profile");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -60,7 +63,6 @@ export default function Portfolio() {
   const [typeIndex, setTypeIndex] = useState(0);
   const cursorRef = useRef(null);
 
-  const roles = ["Software Engineer.", "AI Builder.", "ML Developer.", "Problem Solver."];
 
   useEffect(() => {
     const interval = setInterval(() => {
