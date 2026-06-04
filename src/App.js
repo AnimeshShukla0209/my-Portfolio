@@ -170,16 +170,6 @@ export default function Portfolio() {
           </button>
         </div>
 
-        <div style={styles.heroStats}>
-          {[["✦", "98.2%", "CNN ACCURACY"], ["⬡", "4,000+", "IMAGES PROCESSED"], ["✦", "35%", "PIPELINE SPEEDUP"]].map(([icon, val, label]) => (
-            <div key={val} style={styles.statItem}>
-              <span style={styles.statIcon}>{icon}</span>
-              <strong style={styles.statVal}>{val}</strong>
-              <span style={styles.statLabel}>{label}</span>
-            </div>
-          ))}
-        </div>
-
         {/* Floating orb */}
         <div style={styles.orb}>
           <div style={styles.orbInner} />
@@ -290,13 +280,6 @@ export default function Portfolio() {
             <div style={styles.contactIcon}>◈</div>
             <span style={styles.contactType}>LinkedIn</span>
             <span style={styles.contactVal}>animesh-shukla-b59456253</span>
-            <span style={styles.contactArrow}>→</span>
-          </a>
-
-          <a href="https://instagram.com/yourhandle" target="_blank" rel="noreferrer" style={styles.contactCard}>
-            <div style={styles.contactIcon}>◉</div>
-            <span style={styles.contactType}>Instagram</span>
-            <span style={styles.contactVal}>@yourhandle</span>
             <span style={styles.contactArrow}>→</span>
           </a>
         </div>
