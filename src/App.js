@@ -28,6 +28,15 @@ const PROJECTS = [
   },
   {
     id: "04",
+    title: "Chatbot with Ollama",
+    tags: ["Ollama", "Python", "LLM", "API"],
+    desc: "A basic chatbot built with Ollama to learn about LLM APIs and ChatGPT-style interactions. Explores local LLM inference and conversational AI fundamentals.",
+    year: "2025",
+    github: "https://github.com/AnimeshShukla0209/Chatbot-with-Ollama",
+    live: "https://chatbot-with-ollama-e98usaukgx769pqiaudtwh.streamlit.app/",
+  },
+  {
+    id: "05",
     title: "CNN Image Classification — CSIR AMPRI",
     tags: ["TensorFlow", "CNN", "OpenCV"],
     desc: "CNN models achieving 98.2% classification accuracy by evaluating VGG16 vs custom architectures. Processed 4,000+ image samples with optimised pipelines that cut preprocessing time by 35%.",
@@ -52,8 +61,7 @@ const EDUCATION = [
   },
 ];
 
-const roles = ["Software Engineer.", "AI Builder.", "ML Developer.", "Problem Solver."];
-
+const roles = ["Software Engineer.", "ML Engineer.", "Tech Enthusiast."];
 
 export default function Portfolio() {
   const [active, setActive] = useState("Profile");
@@ -63,6 +71,8 @@ export default function Portfolio() {
   const [typeIndex, setTypeIndex] = useState(0);
   const cursorRef = useRef(null);
 
+  // Section refs for scroll spy
+  const sectionRefs = useRef({});
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -75,6 +85,27 @@ export default function Portfolio() {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Scroll spy — update active nav based on visible section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            const match = NAV_LINKS.find((l) => l.toLowerCase() === id);
+            if (match) setActive(match);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+    NAV_LINKS.forEach((l) => {
+      const el = document.getElementById(l.toLowerCase());
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -95,20 +126,16 @@ export default function Portfolio() {
 
   return (
     <div style={styles.root}>
-      {/* Custom cursor */}
       <div ref={cursorRef} style={styles.cursor} />
-
-      {/* Ambient bg blobs */}
       <div style={styles.blob1} />
       <div style={styles.blob2} />
       <div style={styles.noise} />
 
-      {/* ── NAV ── */}
+      {/* NAV */}
       <nav style={{ ...styles.nav, ...(scrolled ? styles.navScrolled : {}) }}>
         <div style={styles.navLogo}>
           <span style={styles.logoMark}>A</span>
         </div>
-
         <div style={styles.navLinks}>
           {NAV_LINKS.map((l) => (
             <button key={l} style={{ ...styles.navLink, ...(active === l ? styles.navLinkActive : {}) }} onClick={() => scrollTo(l)}>
@@ -117,11 +144,9 @@ export default function Portfolio() {
             </button>
           ))}
         </div>
-
         <button style={styles.ctaBtn} onClick={() => scrollTo("Contact")}>
           Get in touch →
         </button>
-
         <button style={styles.hamburger} onClick={() => setMenuOpen(!menuOpen)}>
           <span style={{ ...styles.hLine, ...(menuOpen ? styles.hLine1Open : {}) }} />
           <span style={{ ...styles.hLine, opacity: menuOpen ? 0 : 1 }} />
@@ -129,63 +154,73 @@ export default function Portfolio() {
         </button>
       </nav>
 
-      {/* Mobile menu */}
       {menuOpen && (
         <div style={styles.mobileMenu}>
           {NAV_LINKS.map((l) => (
-            <button key={l} style={styles.mobileLink} onClick={() => scrollTo(l)}>
-              {l}
-            </button>
+            <button key={l} style={styles.mobileLink} onClick={() => scrollTo(l)}>{l}</button>
           ))}
         </div>
       )}
 
-      {/* ── HERO ── */}
+      {/* HERO */}
       <section id="profile" style={styles.hero}>
-        <div style={styles.heroTag}>
-          <span style={styles.tagDot} />
-          DIGITAL PORTFOLIO
-        </div>
+        <div style={styles.heroContent}>
+          <div style={styles.heroLeft}>
+            <div style={styles.heroTag}>
+              <span style={styles.tagDot} />
+              DIGITAL PORTFOLIO
+            </div>
+            <h1 style={styles.heroHeading}>
+              <span style={styles.heroLine1}>Hi, I'm</span>
+              <br />
+              <span style={styles.heroName}>Animesh Shukla</span>
+              <br />
+              <span style={styles.heroRole}>
+                <span style={styles.heroRoleItalic}>{roles[typeIndex]}</span>
+              </span>
+            </h1>
+            <p style={styles.heroBio}>
+              Scalable backend systems, multi-agent LLM pipelines & machine learning models. MSc Computer Science at University of Birmingham.
+            </p>
+            <div style={styles.heroBtns}>
+              <button style={styles.primaryBtn} onClick={() => scrollTo("Projects")}>
+                View Projects →
+              </button>
+              <button style={styles.ghostBtn} onClick={() => scrollTo("Contact")}>
+                ✦ Say Hello
+              </button>
+            </div>
+          </div>
 
-        <h1 style={styles.heroHeading}>
-          <span style={styles.heroLine1}>Hi, I'm</span>
-          <br />
-          <span style={styles.heroName}>Animesh Shukla</span>
-          <br />
-          <span style={styles.heroRole}>
-            <span style={styles.heroRoleItalic}>{roles[typeIndex]}</span>
-          </span>
-        </h1>
-
-        <p style={styles.heroBio}>
-          Scalable backend systems, multi-agent LLM pipelines & machine learning models. MSc Computer Science at University of Birmingham.
-        </p>
-
-        <div style={styles.heroBtns}>
-          <button style={styles.primaryBtn} onClick={() => scrollTo("Projects")}>
-            View Projects →
-          </button>
-          <button style={styles.ghostBtn} onClick={() => scrollTo("Contact")}>
-            ✦ Say Hello
-          </button>
-        </div>
-
-        {/* Floating orb */}
-        <div style={styles.orb}>
-          <div style={styles.orbInner} />
-          <div style={styles.orbRing} />
+          {/* Photo */}
+          <div style={styles.heroRight}>
+            <div style={styles.photoGlow} />
+            <div style={styles.photoWrapper}>
+              <img
+                src="/animesh.jpeg"
+                alt="Animesh Shukla"
+                style={styles.photo}
+                onError={(e) => {
+                  e.target.style.display = "none";
+                  e.target.parentNode.style.background = "linear-gradient(135deg, rgba(200,241,53,0.3), rgba(80,140,20,0.2))";
+                  e.target.parentNode.innerHTML = '<span style="font-size:64px;font-family:serif;color:#c8f135;display:flex;align-items:center;justify-content:center;height:100%">A</span>';
+                }}
+              />
+            </div>
+            <div style={styles.photoBadge}>
+              <span style={styles.photoBadgeDot} />
+              Available for work
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ── EDUCATION ── */}
+      {/* EDUCATION */}
       <section id="education" style={styles.section}>
         <div style={styles.sectionHeader}>
           <span style={styles.sectionTag}>02 / EDUCATION</span>
-          <h2 style={styles.sectionTitle}>
-            Academic <em style={styles.em}>Background</em>
-          </h2>
+          <h2 style={styles.sectionTitle}>Academic <em style={styles.em}>Background</em></h2>
         </div>
-
         <div style={styles.eduGrid}>
           {EDUCATION.map((e, i) => (
             <div key={i} style={styles.eduCard}>
@@ -202,23 +237,17 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* ── PROJECTS ── */}
+      {/* PROJECTS */}
       <section id="projects" style={styles.section}>
         <div style={styles.sectionHeader}>
           <span style={styles.sectionTag}>03 / PROJECTS</span>
-          <h2 style={styles.sectionTitle}>
-            Selected <em style={styles.em}>Work</em>
-          </h2>
+          <h2 style={styles.sectionTitle}>Selected <em style={styles.em}>Work</em></h2>
         </div>
-
         <div style={styles.projectList}>
           {PROJECTS.map((p, i) => (
             <div
               key={p.id}
-              style={{
-                ...styles.projectRow,
-                ...(hoveredProject === i ? styles.projectRowHover : {}),
-              }}
+              style={{ ...styles.projectRow, ...(hoveredProject === i ? styles.projectRowHover : {}) }}
               onMouseEnter={() => setHoveredProject(i)}
               onMouseLeave={() => setHoveredProject(null)}
             >
@@ -256,18 +285,13 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* ── CONTACT ── */}
+      {/* CONTACT */}
       <section id="contact" style={styles.section}>
         <div style={styles.sectionHeader}>
           <span style={styles.sectionTag}>04 / CONTACT</span>
-          <h2 style={styles.sectionTitle}>
-            Let's <em style={styles.em}>Connect</em>
-          </h2>
-          <p style={styles.contactSub}>
-            Have a project in mind? I'd love to hear about it.
-          </p>
+          <h2 style={styles.sectionTitle}>Let's <em style={styles.em}>Connect</em></h2>
+          <p style={styles.contactSub}>Have a project in mind? I'd love to hear about it.</p>
         </div>
-
         <div style={styles.contactGrid}>
           <a href="mailto:animeshshukla0209@gmail.com" style={styles.contactCard}>
             <div style={styles.contactIcon}>✉</div>
@@ -275,7 +299,6 @@ export default function Portfolio() {
             <span style={styles.contactVal}>animeshshukla0209@gmail.com</span>
             <span style={styles.contactArrow}>→</span>
           </a>
-
           <a href="https://linkedin.com/in/animesh-shukla-b59456253" target="_blank" rel="noreferrer" style={styles.contactCard}>
             <div style={styles.contactIcon}>◈</div>
             <span style={styles.contactType}>LinkedIn</span>
@@ -283,7 +306,6 @@ export default function Portfolio() {
             <span style={styles.contactArrow}>→</span>
           </a>
         </div>
-
         <div style={styles.contactCta}>
           <p style={styles.ctaText}>Ready to start something great?</p>
           <a href="mailto:animeshshukla0209@gmail.com" style={styles.primaryBtnLarge}>
@@ -292,7 +314,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* ── FOOTER ── */}
+      {/* FOOTER */}
       <footer style={styles.footer}>
         <span style={styles.footerLogo}>A</span>
         <span style={styles.footerCopy}>© 2025 Animesh Shukla · Software Engineer & ML Developer</span>
@@ -308,10 +330,6 @@ export default function Portfolio() {
         @keyframes float {
           0%, 100% { transform: translateY(0px) rotate(0deg); }
           50% { transform: translateY(-30px) rotate(5deg); }
-        }
-        @keyframes ringPulse {
-          0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
-          50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
         }
         @keyframes blobMove1 {
           0%, 100% { transform: translate(0,0) scale(1); }
@@ -330,10 +348,9 @@ export default function Portfolio() {
           15%, 85% { opacity: 1; transform: translateY(0); }
           100% { opacity: 0; transform: translateY(-12px); }
         }
-        .hero-heading { animation: slideUp 0.9s ease both; }
-        @keyframes cursorPulse {
-          0%, 100% { transform: scale(1); }
-          50% { transform: scale(1.4); }
+        @keyframes glowPulse {
+          0%, 100% { opacity: 0.5; transform: scale(1); }
+          50% { opacity: 0.8; transform: scale(1.05); }
         }
       `}</style>
     </div>
@@ -530,6 +547,74 @@ const styles = {
     zIndex: 1,
     overflow: "hidden",
   },
+  heroContent: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 40,
+    flexWrap: "wrap",
+  },
+  heroLeft: {
+    flex: 1,
+    minWidth: 280,
+  },
+  heroRight: {
+    position: "relative",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: 16,
+  },
+  photoGlow: {
+    position: "absolute",
+    width: 320,
+    height: 320,
+    borderRadius: "50%",
+    background: "radial-gradient(circle, rgba(200,241,53,0.2) 0%, transparent 70%)",
+    filter: "blur(30px)",
+    animation: "glowPulse 4s ease-in-out infinite",
+    zIndex: 0,
+  },
+  photoWrapper: {
+    position: "relative",
+    zIndex: 1,
+    width: 260,
+    height: 260,
+    borderRadius: "50%",
+    border: "2px solid rgba(200,241,53,0.3)",
+    overflow: "hidden",
+    boxShadow: "0 0 60px rgba(200,241,53,0.15), 0 30px 80px rgba(0,0,0,0.6)",
+    background: "rgba(200,241,53,0.05)",
+  },
+  photo: {
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+    borderRadius: "50%",
+  },
+  photoBadge: {
+    position: "relative",
+    zIndex: 1,
+    display: "flex",
+    alignItems: "center",
+    gap: 8,
+    background: "rgba(255,255,255,0.04)",
+    border: "1px solid rgba(200,241,53,0.2)",
+    borderRadius: 100,
+    padding: "8px 16px",
+    fontSize: 12,
+    fontWeight: 600,
+    color: "rgba(240,237,232,0.7)",
+    letterSpacing: "0.05em",
+  },
+  photoBadgeDot: {
+    width: 8,
+    height: 8,
+    borderRadius: "50%",
+    background: "#c8f135",
+    boxShadow: "0 0 8px #c8f135",
+    display: "inline-block",
+  },
   heroTag: {
     display: "flex",
     alignItems: "center",
@@ -596,7 +681,6 @@ const styles = {
     gap: 12,
     flexWrap: "wrap",
     animation: "slideUp 0.8s 0.3s ease both",
-    marginBottom: 60,
   },
   primaryBtn: {
     background: "#f0ede8",
@@ -631,50 +715,6 @@ const styles = {
     padding: "14px 28px",
     borderRadius: 100,
     letterSpacing: "0.02em",
-  },
-  heroStats: {
-    display: "flex",
-    gap: 32,
-    flexWrap: "wrap",
-    animation: "slideUp 0.8s 0.4s ease both",
-  },
-  statItem: {
-    display: "flex",
-    alignItems: "center",
-    gap: 8,
-  },
-  statIcon: { color: "#c8f135", fontSize: 12 },
-  statVal: { fontSize: 16, fontWeight: 800, color: "#f0ede8" },
-  statLabel: { fontSize: 10, letterSpacing: "0.12em", color: "rgba(240,237,232,0.3)", fontWeight: 600 },
-
-  orb: {
-    position: "absolute",
-    right: "5%",
-    top: "50%",
-    transform: "translateY(-50%)",
-    width: "clamp(280px, 38vw, 520px)",
-    height: "clamp(280px, 38vw, 520px)",
-    pointerEvents: "none",
-    animation: "float 8s ease-in-out infinite",
-  },
-  orbInner: {
-    width: "100%",
-    height: "100%",
-    borderRadius: "50%",
-    background: "radial-gradient(circle at 35% 35%, rgba(180,210,80,0.25), rgba(30,50,10,0.6) 60%, rgba(10,10,10,0.9))",
-    boxShadow: "inset -20px -20px 60px rgba(0,0,0,0.8), inset 10px 10px 40px rgba(200,241,53,0.15)",
-  },
-  orbRing: {
-    position: "absolute",
-    width: "140%",
-    height: "30%",
-    border: "1px solid rgba(200,241,53,0.35)",
-    borderRadius: "50%",
-    top: "50%",
-    left: "50%",
-    transform: "translate(-50%, -50%) rotateX(75deg)",
-    boxShadow: "0 0 20px rgba(200,241,53,0.2)",
-    animation: "ringPulse 4s ease-in-out infinite",
   },
 
   // SECTIONS
@@ -837,12 +877,6 @@ const styles = {
     fontWeight: 600,
     letterSpacing: "0.08em",
   },
-  projectArrow: {
-    fontSize: 20,
-    color: "rgba(200,241,53,0.4)",
-    fontWeight: 700,
-    minWidth: 24,
-  },
   projectLink: {
     background: "rgba(255,255,255,0.06)",
     border: "1px solid rgba(255,255,255,0.1)",
@@ -882,22 +916,14 @@ const styles = {
     transition: "border-color 0.3s, background 0.3s",
     position: "relative",
   },
-  contactIcon: {
-    fontSize: 28,
-    color: "#c8f135",
-    marginBottom: 8,
-  },
+  contactIcon: { fontSize: 28, color: "#c8f135", marginBottom: 8 },
   contactType: {
     fontSize: 11,
     letterSpacing: "0.15em",
     color: "rgba(240,237,232,0.3)",
     fontWeight: 700,
   },
-  contactVal: {
-    fontSize: 15,
-    fontWeight: 600,
-    color: "#f0ede8",
-  },
+  contactVal: { fontSize: 15, fontWeight: 600, color: "#f0ede8" },
   contactArrow: {
     position: "absolute",
     top: 32,
