@@ -72,8 +72,6 @@ export default function Portfolio() {
   const cursorRef = useRef(null);
 
   // Section refs for scroll spy
-  const sectionRefs = useRef({});
-
   useEffect(() => {
     const interval = setInterval(() => {
       setTypeIndex((i) => (i + 1) % roles.length);
